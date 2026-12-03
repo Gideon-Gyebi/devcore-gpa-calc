@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "gpa.h"
 
 /*
@@ -14,7 +15,11 @@ int main()
 {
     CourseResult gpaStorage[3];
     int index;
+    char courseName[100];
     float creditHour;
+    int score;
+    char letterGrade[3];
+    float gradeValue;
     float gradePoint;
 
     printf("\n===================SAVECHGP Function Tests===================\n\n");
@@ -23,7 +28,7 @@ int main()
     index = 0;
     creditHour = 2.0f;
     gradePoint = 10.f;
-    savechgp(gpaStorage, index, creditHour, gradePoint);
+    savechgp(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
 
     if (gpaStorage[index].creditHour == 2.0f && gpaStorage[index].gradePoint == 10.0f)
     {
@@ -37,4 +42,34 @@ int main()
     printf("--------------------------------------------------\n\n");
 
     printf("Test Case 2: Valid Input (Three courses) Normal Case.\n");
+
+    printf("--------------------------------------------------\n\n");
+
+    printf("Test Case 3: Valid Input For courseName.\n");
+
+    index = 0;
+    strcpy(courseName, "Computer Programming");
+
+    savechgp(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
+
+    if (strcmp(gpaStorage[index].courseName, "Computer Programming") == 0)
+    {
+        printf("[PASS]\n");
+    }
+    else
+    {
+        printf("[FAIL]\n");
+    }
+
+    printf("--------------------------------------------------\n\n");
+
+    printf("Test Case 4: Valid Input For score.\n");
+
+    printf("--------------------------------------------------\n\n");
+
+    printf("Test Case 5: Valid Input For lettergrade.\n");
+
+    printf("--------------------------------------------------\n\n");
+
+    printf("Test Case 6: Valid Input For gradeValue.\n");
 }
