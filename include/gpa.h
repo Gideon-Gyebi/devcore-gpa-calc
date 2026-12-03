@@ -18,16 +18,16 @@ from running to avoid duplicate definition errors.
 // Structure for storing credit hour and grade point of each course
 typedef struct
 {
-    float creditHour;
-    float gradePoint;
     char courseName[100];
+    float creditHour;
     int score;
     char letterGrade[3];
     float gradeValue;
+    float gradePoint;
 } CourseResult;
 
 // Function prototype for saving credit hour,grade point, course name, score, letter grade, and grade value into the record array
-void savechgp(CourseResult gpaStorage[], int index, float creditHour, float gradePoint, char courseName[100], int score, char letterGrade[3], float gradeValue);
+void savechgp(CourseResult gpaStorage[], int index, char courseName[100], float creditHour, int score, char letterGrade[3], float gradeValue, float gradePoint);
 int getnumcrs(void);                                           // Function prototype for 'getnumcrs'. Returns an integer value representing the number of courses.
 char *getcrs(void);                                            // Function prototype for 'getcrs'. Returns a pointer to a character string representing the course name.
 float getch(void);                                             // Function prototype for 'getch'. Returns a float value representing the number of credit hours.
