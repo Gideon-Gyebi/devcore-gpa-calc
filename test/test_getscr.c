@@ -32,7 +32,7 @@ int main()
     score = test_getscr();
     if (score == 0)
     {
-        printf("\n[Score Entered: %1f]\n", score);
+        printf("\n[Score Entered: %.1f]\n", score);
         printf("[PASS]\n");
     }
     else
@@ -46,7 +46,7 @@ int main()
     score = test_getscr();
     if (score == 100)
     {
-        printf("\n[Score Entered: %1f]\n", score);
+        printf("\n[Score Entered: %.1f]\n", score);
         printf("[PASS]\n");
     }
     else
@@ -60,7 +60,7 @@ int main()
     score = test_getscr();
     if (score == 50)
     {
-        printf("\n[Score Entered: %1f]\n", score);
+        printf("\n[Score Entered: %.1f]\n", score);
         printf("[PASS]\n");
     }
     else
@@ -72,9 +72,9 @@ int main()
 
     printf("\nTest Case 4: Valid Decimal Input (50.5).\n");
     score = test_getscr();
-    if (score == 50.5)
+    if (score == 50.5f)
     {
-        printf("\n[Score Entered: %1f]\n", score);
+        printf("\n[Score Entered: %.1f]\n", score);
         printf("[PASS]\n");
     }
     else
@@ -88,12 +88,11 @@ int main()
     score = test_getscr();
     if (score > 49.99f && score < 50.01f)
     {
-        printf("\n[Score Entered: %1f]\n", score);
+        printf("\n[Score Entered: %.1f]\n", score);
         printf("[PASS]\n");
     }
     else
     {
-         printf("\n[Score Entered: %1f]\n", score);
         printf("[FAIL]\n");
     }
 
@@ -103,7 +102,7 @@ int main()
     score = test_getscr();
     if (score == 50)
     {
-        printf("\n[Score Entered: %1f]\n", score);
+        printf("\n[Score Entered: %.1f]\n", score);
         printf("[PASS]\n");
     }
     else
