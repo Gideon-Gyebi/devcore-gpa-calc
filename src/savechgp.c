@@ -1,7 +1,8 @@
 #include "gpa.h"
+#include <string.h>
 
 // Stores one course's credit hour and grade point into the record array
-void savechgp(CourseResult gpaStorage[], int index, char courseName[100], float creditHour, int score, char letterGrade[3], float gradeValue, float gradePoint)
+void savechgp(CourseResult gpaStorage[], int index, char courseName[100], float creditHour, float score, char letterGrade[3], float gradeValue, float gradePoint)
 {
     // Save credit hour at the specified array position
     gpaStorage[index].creditHour = creditHour;

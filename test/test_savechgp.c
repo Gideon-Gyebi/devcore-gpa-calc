@@ -17,7 +17,7 @@ int main()
     int index;
     char courseName[100];
     float creditHour;
-    int score;
+    float score;
     char letterGrade[3];
     float gradeValue;
     float gradePoint;
@@ -65,11 +65,53 @@ int main()
 
     printf("Test Case 4: Valid Input For score.\n");
 
+    index = 0;
+    score = 85;
+
+    savechgp(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
+
+    if (gpaStorage[index].score == 85)
+    {
+        printf("[PASS]\n");
+    }
+    else
+    {
+        printf("[FAIL]\n");
+    }
+
     printf("--------------------------------------------------\n\n");
 
     printf("Test Case 5: Valid Input For lettergrade.\n");
 
+    index = 0;
+    strcpy(letterGrade, "A");
+
+    savechgp(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
+
+    if (strcmp(gpaStorage[index].letterGrade, "A") == 0)
+    {
+        printf("[PASS]\n");
+    }
+    else
+    {
+        printf("[FAIL]\n");
+    }
+
     printf("--------------------------------------------------\n\n");
 
     printf("Test Case 6: Valid Input For gradeValue.\n");
+
+    index = 0;
+    gradeValue = 4.0f;
+
+    savechgp(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
+
+    if (gpaStorage[index].gradeValue == 4.0f)
+    {
+        printf("[PASS]\n");
+    }
+    else
+    {
+        printf("[FAIL]\n");
+    }
 }
