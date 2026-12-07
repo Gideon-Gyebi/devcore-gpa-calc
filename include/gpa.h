@@ -20,18 +20,18 @@ typedef struct
 {
     char courseName[100];
     float creditHour;
-    int score;
+    float score;
     char letterGrade[3];
     float gradeValue;
     float gradePoint;
 } CourseResult;
 
 // Function prototype for saving credit hour,grade point, course name, score, letter grade, and grade value into the record array
-void savechgp(CourseResult gpaStorage[], int index, char courseName[100], float creditHour, int score, char letterGrade[3], float gradeValue, float gradePoint);
+void savechgp(CourseResult gpaStorage[], int index, char courseName[100], float creditHour, float score, char letterGrade[3], float gradeValue, float gradePoint);
 int getnumcrs(void);                                           // Function prototype for 'getnumcrs'. Returns an integer value representing the number of courses.
 char *getcrs(void);                                            // Function prototype for 'getcrs'. Returns a pointer to a character string representing the course name.
 float getch(void);                                             // Function prototype for 'getch'. Returns a float value representing the number of credit hours.
-float getscr(void);                                            // Function prototype for 'getscr'. Returns an integer value representing the score.
+float getscr(void);                                            // Function prototype for 'getscr'. Returns a float value representing the score.
 char *scrconv(float score);                                    // Function prototype for 'scrconv'. Returns a pointer to a character string.
 float gpcalc(float gradeValue, float creditHours);             // Function prototype for 'gpcalc'. Returns a float grade value.
 float lgconv(char *letterGrade);                               // Function prototype for 'lgconv'. Returns a float value representing the letter grade.
