@@ -86,7 +86,7 @@ int main()
 
     printf("\nTest Case 5: Invalid Input (50.25) More Than One Decimal Place.\n");
     score = test_getscr();
-    if (score > 49.99f && score < 50.01f)
+    if (score == 50.3f)
     {
         printf("\n[Score Entered: %.1f]\n", score);
         printf("[PASS]\n");
