@@ -26,6 +26,14 @@ typedef struct
     float gradePoint;
 } CourseResult;
 
+typedef struct
+{
+    int totalCourses;
+    float totalCreditHours;
+    float totalGradePoints;
+    float gpa;
+} SemesterSummary;
+
 // Function prototype for saving credit hour,grade point, course name, score, letter grade, and grade value into the record array
 void savechgp(CourseResult gpaStorage[], int index, char courseName[100], float creditHour, float score, char letterGrade[3], float gradeValue, float gradePoint);
 int getnumcrs(void);                                           // Function prototype for 'getnumcrs'. Returns an integer value representing the number of courses.
