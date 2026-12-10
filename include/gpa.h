@@ -29,13 +29,13 @@ typedef struct
 typedef struct
 {
     int totalCourses;
-    float totalCreditHours;
-    float totalGradePoints;
+    float totalCreditHour;
+    float totalGradePoint;
     float gpa;
 } SemesterSummary;
 
 // Function prototype for saving credit hour,grade point, course name, score, letter grade, and grade value into the record array
-void savechgp(CourseResult gpaStorage[], int index, char courseName[100], float creditHour, float score, char letterGrade[3], float gradeValue, float gradePoint);
+void saveResults(CourseResult gpaStorage[], int index, char courseName[100], float creditHour, float score, char letterGrade[3], float gradeValue, float gradePoint);
 int getnumcrs(void);                                           // Function prototype for 'getnumcrs'. Returns an integer value representing the number of courses.
 char *getcrs(void);                                            // Function prototype for 'getcrs'. Returns a pointer to a character string representing the course name.
 float getch(void);                                             // Function prototype for 'getch'. Returns a float value representing the number of credit hours.

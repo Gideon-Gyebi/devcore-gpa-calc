@@ -3,8 +3,8 @@
 #include "gpa.h"
 
 /*
- * test_savechgp.c
- * Test file for the savechgp.c function
+ * test_saveresults.c
+ * Test file for the saveResults.c function
  *
  * index, credithour, gradepoint
  *   0  ,     2     ,   10     →  Test Case 1 (Single course)
@@ -28,7 +28,7 @@ int main()
     index = 0;
     creditHour = 2.0f;
     gradePoint = 10.f;
-    savechgp(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
+    saveResults(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
 
     if (gpaStorage[index].creditHour == 2.0f && gpaStorage[index].gradePoint == 10.0f)
     {
@@ -50,7 +50,7 @@ int main()
     index = 0;
     strcpy(courseName, "Computer Programming");
 
-    savechgp(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
+    saveResults(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
 
     if (strcmp(gpaStorage[index].courseName, "Computer Programming") == 0)
     {
@@ -68,7 +68,7 @@ int main()
     index = 0;
     score = 85;
 
-    savechgp(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
+    saveResults(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
 
     if (gpaStorage[index].score == 85)
     {
@@ -86,7 +86,7 @@ int main()
     index = 0;
     strcpy(letterGrade, "A");
 
-    savechgp(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
+    saveResults(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
 
     if (strcmp(gpaStorage[index].letterGrade, "A") == 0)
     {
@@ -104,7 +104,7 @@ int main()
     index = 0;
     gradeValue = 4.0f;
 
-    savechgp(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
+    saveResults(gpaStorage, index, courseName, creditHour, score, letterGrade, gradeValue, gradePoint);
 
     if (gpaStorage[index].gradeValue == 4.0f)
     {

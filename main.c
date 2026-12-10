@@ -50,7 +50,7 @@ int main()
         gradePoint = gpcalc(gradeValue, creditHours);
 
         // Save course record
-        savechgp(gpaStorage, index, selectedCourse, creditHours, score, letterGrade, gradeValue, gradePoint);
+        saveResults(gpaStorage, index, selectedCourse, creditHours, score, letterGrade, gradeValue, gradePoint);
 
         // Print the results to the console
         printf("\nSelected Course: %s\n", gpaStorage[index].courseName);
