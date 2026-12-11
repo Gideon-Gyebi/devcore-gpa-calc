@@ -5,10 +5,11 @@
  * test_getsrc.c
  * Test file for the getsrc function
 
- * 0      → lower boundary
+ * 0       →  lower boundary
  * 100     → upper boundary
  * 50      → normal valid value
  * 50.5    → valid number 
+ * 50.25   → More than one decimal place
  * 50abc   → valid number + invalid trailing characters
  * -1      → just below range
  * 101     → just above range
