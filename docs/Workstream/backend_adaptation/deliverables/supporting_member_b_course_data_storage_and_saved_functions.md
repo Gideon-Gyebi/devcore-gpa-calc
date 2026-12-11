@@ -181,3 +181,117 @@ A few things should be considered when using the updated function:
 - **Excluded:** `summary.c` and `test_summary.c` are not part of this implementation.
 - **Not covered:** Semester summary implementation, GTK integration and full backend integration testing.
 - **Next step:** Verify the updated saving-function tests and confirm that the calculation functions correctly access the expanded `CourseResult` records.
+
+
+## 8. Semester Summary Storage: `saveSummary()`
+
+### Purpose
+
+The `saveSummary()` function stores the overall semester results in a `SemesterSummary` array. It saves the total number of courses, total credit hours, total grade points, and calculated GPA.
+
+Unlike `saveResults()`, which stores information for individual courses, `saveSummary()` stores the combined results for the semester.
+
+### Files Added or Updated
+
+**1. `src/saveSummary.c`**
+
+Contains the implementation of the `saveSummary()` function.
+
+```c
+#include "gpa.h"
+
+// Stores the overall semester results
+void saveSummary(SemesterSummary summary[], int index, int totalCourses, float totalCreditHours, float totalGradePoints, float gpa)
+{
+    // Save total courses
+    summary[index].totalCourses = totalCourses;
+
+    // Save total credit hours
+    summary[index].totalCreditHour = totalCreditHours;
+
+    // Save total grade points
+    summary[index].totalGradePoint = totalGradePoints;
+
+    // Save GPA
+    summary[index].gpa = gpa;
+}
+```
+
+**2. `include/gpa.h`**
+
+The `SemesterSummary` structure and function prototype are included in the header file.
+
+```c
+typedef struct
+{
+    int totalCourses;
+    float totalCreditHour;
+    float totalGradePoint;
+    float gpa;
+} SemesterSummary;
+
+// Function prototype for saving overall semester results
+void saveSummary(SemesterSummary summary[], int index, int totalCourses, float totalCreditHours, float totalGradePoints, float gpa);
+```
+
+### How `saveSummary()` Works
+
+The function receives the summary array, an index, and the calculated semester results.
+
+It then stores each value in the corresponding field of the `SemesterSummary` structure:
+
+- `totalCourses`: Stores the number of courses taken.
+- `totalCreditHour`: Stores the combined credit hours.
+- `totalGradePoint`: Stores the combined grade points.
+- `gpa`: Stores the calculated semester GPA.
+
+The `index` determines the position where the semester summary is saved.
+
+### 3. Test File: `test/test_saveSummary.c`
+
+This file tests whether `saveSummary()` correctly stores semester results.
+
+The test cases check:
+
+- Saving a semester summary at index 0.
+- Saving another semester summary at index 1.
+- Confirming that all four values are stored correctly.
+
+The tests use `if/else` statements to compare the saved values with the expected values and print `[PASS]` or `[FAIL]`.
+
+### 4. Compiling and Running the Test
+
+From the project root directory, use:
+
+**Compile:**
+
+```bash
+gcc test/test_saveSummary.c src/saveSummary.c -Iinclude -o obj/test_saveSummary
+```
+
+**Run:**
+
+```bash
+./obj/test_saveSummary
+```
+
+The test compiled and executed successfully after the `saveSummary()` prototype was saved in `gpa.h`.
+
+### 5. Difference Between `saveResults()` and `saveSummary()`
+
+| Function | Responsibility |
+|---|---|
+| `saveResults()` | Stores the details of individual courses. |
+| `saveSummary()` | Stores the combined results for a semester. |
+
+Both functions handle storage, but they store different levels of information.
+
+### 6. Current Status
+
+- [x] Implemented `saveSummary()`.
+- [x] Added the `SemesterSummary` structure and function prototype to `gpa.h`.
+- [x] Created `test_saveSummary.c`.
+- [x] Compiled and ran the test successfully.
+- [ ] Integrate `saveSummary()` into `main.c`.
+
+**Note:** Integration into `main.c` is the next step. The function has been implemented and tested independently.
