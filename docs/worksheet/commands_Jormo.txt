@@ -42,3 +42,8 @@
 16. gcc test/test_saveResults.c src/saveResults.c -Iinclude -o obj/test_saveResults
 
 17. ./obj/test_saveResults.exe  --> [Git bash command to run compile test program]
+
+
+18. gcc test/test_saveSummary.c src/saveSummary.c -Iinclude -o obj/test_saveSummary
+
+19. ./obj/test_saveSummary.exe  --> [Git bash command to run compile test program]

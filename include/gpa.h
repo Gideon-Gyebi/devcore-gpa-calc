@@ -47,6 +47,8 @@ float tgpcalc(CourseResult gpaStorage[], int numCourses);      // Function proto
 float tchcalc(CourseResult gpaStorage[], int numCourses);      // Function prototype for 'tchcalc'. Returns a float value representing the total credit hours of all stored courses.
 float gpacalc(float totalGradePoints, float totalCreditHours); // Function prototype for 'gpacalc'. Returns a float value representing the calculated GPA.
 
+// Function prototype for saving the overall semester results
+void saveSummary(SemesterSummary summary[], int index, int totalCourses, float totalCreditHours, float totalGradePoints, float gpa);
 /*
 Closes the '#ifndef' conditional block and ends the definition of the
 'GPA_H' macro. It ensures that the contents of the header file are only

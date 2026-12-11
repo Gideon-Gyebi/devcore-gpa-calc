@@ -22,7 +22,7 @@ int main()
     float gradeValue;
     float gradePoint;
 
-    printf("\n===================SAVECHGP Function Tests===================\n\n");
+    printf("\n===================SAVE RESULTS Function Tests===================\n\n");
 
     printf("Test Case 1: Valid Input (Single course) Normal Case.\n");
     index = 0;
