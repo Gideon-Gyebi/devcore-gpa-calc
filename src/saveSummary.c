@@ -1,7 +1,7 @@
 #include "gpa.h"
 
 // Stores the overall semester results
-void saveSummary(SemesterSummary summary[], int index, int totalCourses, float totalCreditHours, float totalGradePoints, float gpa)
+void savesummary(SemesterSummary summary[], int index, int totalCourses, float totalCreditHours, float totalGradePoints, float gpa)
 {
     // Save total courses
     summary[index].totalCourses = totalCourses;

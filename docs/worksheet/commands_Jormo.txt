@@ -39,11 +39,11 @@
 15. ./obj/test_tchcalc.exe < test/test_tchcalc_input.txt --> [Git bash command to run compile test program]
 
 
-16. gcc test/test_saveResults.c src/saveResults.c -Iinclude -o obj/test_saveResults
+16. gcc test/test_saveresults.c src/saveResults.c -Iinclude -o obj/test_saveresults
 
-17. ./obj/test_saveResults.exe  --> [Git bash command to run compile test program]
+17. ./obj/test_saveresults.exe  --> [Git bash command to run compile test program]
 
 
-18. gcc test/test_saveSummary.c src/saveSummary.c -Iinclude -o obj/test_saveSummary
+18. gcc test/test_savesummary.c src/savesummary.c -Iinclude -o obj/test_savesummary
 
-19. ./obj/test_saveSummary.exe  --> [Git bash command to run compile test program]
+19. ./obj/test_savesummary.exe  --> [Git bash command to run compile test program]

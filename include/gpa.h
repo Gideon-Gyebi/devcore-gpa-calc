@@ -35,7 +35,7 @@ typedef struct
 } SemesterSummary;
 
 // Function prototype for saving credit hour,grade point, course name, score, letter grade, and grade value into the record array
-void saveResults(CourseResult gpaStorage[], int index, char courseName[100], float creditHour, float score, char letterGrade[3], float gradeValue, float gradePoint);
+void saveresults(CourseResult gpaStorage[], int index, char courseName[100], float creditHour, float score, char letterGrade[3], float gradeValue, float gradePoint);
 int getnumcrs(void);                                           // Function prototype for 'getnumcrs'. Returns an integer value representing the number of courses.
 char *getcrs(void);                                            // Function prototype for 'getcrs'. Returns a pointer to a character string representing the course name.
 float getch(void);                                             // Function prototype for 'getch'. Returns a float value representing the number of credit hours.
@@ -48,7 +48,7 @@ float tchcalc(CourseResult gpaStorage[], int numCourses);      // Function proto
 float gpacalc(float totalGradePoints, float totalCreditHours); // Function prototype for 'gpacalc'. Returns a float value representing the calculated GPA.
 
 // Function prototype for saving the overall semester results
-void saveSummary(SemesterSummary summary[], int index, int totalCourses, float totalCreditHours, float totalGradePoints, float gpa);
+void savesummary(SemesterSummary summary[], int index, int totalCourses, float totalCreditHours, float totalGradePoints, float gpa);
 /*
 Closes the '#ifndef' conditional block and ends the definition of the
 'GPA_H' macro. It ensures that the contents of the header file are only

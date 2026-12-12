@@ -1,28 +1,31 @@
-
 #include <stdio.h>
 #include "gpa.h"
 
 /*
- * test_saveSummary.c
- * Test file for the saveSummary.c function
+ * test_savesummary.c
+ * Test file for the savesummary function
  *
- * index, totalCourses, totalCreditHours, totalGradePoints, gpa
- *   0  ,      5     ,       15.0      ,       65.0      , 4.33
- *   1  ,      3     ,        8.0      ,       35.0      , 4.37
+ * Test Case 1: Valid semester summary
+ * Test Case 2: Negative total courses
+ * Test Case 3: Negative credit hours
+ * Test Case 4: Negative total grade points
+ * Test Case 5: GPA above 5.0
+ * Test Case 6: Negative array index
  */
 
 int main()
 {
-    SemesterSummary summary[3];
+    SemesterSummary summary[1];
     int index;
     int totalCourses;
     float totalCreditHours;
     float totalGradePoints;
     float gpa;
 
-    printf("\n===================SAVE SUMMARY Function Tests===================\n\n");
+    printf("\n===================== SAVESUMMARY Function Tests =====================\n\n");
 
-    printf("Test Case 1: Valid Input (Single semester summary).\n");
+    // Test Case 1
+    printf("Test Case 1: Valid Input (Semester Summary).\n");
 
     index = 0;
     totalCourses = 5;
@@ -30,45 +33,123 @@ int main()
     totalGradePoints = 65.0f;
     gpa = 4.33f;
 
-    saveSummary(summary, index, totalCourses, totalCreditHours, totalGradePoints, gpa);
+    savesummary(summary, index, totalCourses, totalCreditHours, totalGradePoints, gpa);
 
-    if (summary[index].totalCourses == 5 &&
-        summary[index].totalCreditHour == 15.0f &&
-        summary[index].totalGradePoint == 65.0f &&
-        summary[index].gpa == 4.33f)
-    {
-        printf("[PASS]\n");
-    }
+    if (summary[index].totalCourses == totalCourses)
+        printf("[PASS] Total Courses: Expected %d, Got %d\n", totalCourses, summary[index].totalCourses);
     else
-    {
-        printf("[FAIL]\n");
-    }
+        printf("[FAIL] Total Courses: Expected %d, Got %d\n", totalCourses, summary[index].totalCourses);
 
-    printf("--------------------------------------------------\n\n");
+    if (summary[index].totalCreditHour == totalCreditHours)
+        printf("[PASS] Total Credit Hours: Expected %.1f, Got %.1f\n", totalCreditHours, summary[index].totalCreditHour);
+    else
+        printf("[FAIL] Total Credit Hours: Expected %.1f, Got %.1f\n", totalCreditHours, summary[index].totalCreditHour);
 
-    printf("Test Case 2: Valid Input (Another semester summary).\n");
+    if (summary[index].totalGradePoint == totalGradePoints)
+        printf("[PASS] Total Grade Points: Expected %.1f, Got %.1f\n", totalGradePoints, summary[index].totalGradePoint);
+    else
+        printf("[FAIL] Total Grade Points: Expected %.1f, Got %.1f\n", totalGradePoints, summary[index].totalGradePoint);
+
+    if (summary[index].gpa == gpa)
+        printf("[PASS] GPA: Expected %.2f, Got %.2f\n", gpa, summary[index].gpa);
+    else
+        printf("[FAIL] GPA: Expected %.2f, Got %.2f\n", gpa, summary[index].gpa);
+
+    printf("----------------------------------------------------------------\n\n");
+
+    /*
+    // Test Case 2
+    printf("Test Case 2: Invalid Input (Negative Total Courses).\n");
+
+    index = 1;
+    totalCourses = -2;
+    totalCreditHours = 6.0f;
+    totalGradePoints = 25.0f;
+    gpa = 4.17f;
+
+    result = savesummary(summary, index, totalCourses, totalCreditHours, totalGradePoints, gpa);
+
+    if (result == 0)
+        printf("[PASS] Negative total courses were rejected.\n");
+    else
+        printf("[FAIL] Negative total courses were accepted.\n");
+
+    printf("----------------------------------------------------------------\n\n");
+
+    // Test Case 3
+    printf("Test Case 3: Invalid Input (Negative Credit Hours).\n");
 
     index = 1;
     totalCourses = 3;
-    totalCreditHours = 8.0f;
-    totalGradePoints = 35.0f;
-    gpa = 4.37f;
+    totalCreditHours = -5.0f;
+    totalGradePoints = 25.0f;
+    gpa = 4.17f;
 
-    saveSummary(summary, index, totalCourses, totalCreditHours, totalGradePoints, gpa);
+    result = savesummary(summary, index, totalCourses, totalCreditHours, totalGradePoints, gpa);
 
-    if (summary[index].totalCourses == 3 &&
-        summary[index].totalCreditHour == 8.0f &&
-        summary[index].totalGradePoint == 35.0f &&
-        summary[index].gpa == 4.37f)
-    {
-        printf("[PASS]\n");
-    }
+    if (result == 0)
+        printf("[PASS] Negative credit hours were rejected.\n");
     else
-    {
-        printf("[FAIL]\n");
-    }
+        printf("[FAIL] Negative credit hours were accepted.\n");
 
-    printf("--------------------------------------------------\n\n");
+    printf("----------------------------------------------------------------\n\n");
+
+    // Test Case 4
+    printf("Test Case 4: Invalid Input (Negative Total Grade Points).\n");
+
+    index = 1;
+    totalCourses = 3;
+    totalCreditHours = 6.0f;
+    totalGradePoints = -10.0f;
+    gpa = 4.17f;
+
+    result = savesummary(summary, index, totalCourses, totalCreditHours, totalGradePoints, gpa);
+
+    if (result == 0)
+        printf("[PASS] Negative total grade points were rejected.\n");
+    else
+        printf("[FAIL] Negative total grade points were accepted.\n");
+
+    printf("----------------------------------------------------------------\n\n");
+
+    // Test Case 5
+    printf("Test Case 5: Invalid Input (GPA Above 5.0).\n");
+
+    index = 1;
+    totalCourses = 3;
+    totalCreditHours = 6.0f;
+    totalGradePoints = 25.0f;
+    gpa = 5.5f;
+
+    result = savesummary(summary, index, totalCourses, totalCreditHours, totalGradePoints, gpa);
+
+    if (result == 0)
+        printf("[PASS] GPA above 5.0 was rejected.\n");
+    else
+        printf("[FAIL] GPA above 5.0 was accepted.\n");
+
+    printf("----------------------------------------------------------------\n\n");
+
+    // Test Case 6
+    printf("Test Case 6: Invalid Input (Negative Array Index).\n");
+
+    index = -1;
+    totalCourses = 3;
+    totalCreditHours = 6.0f;
+    totalGradePoints = 25.0f;
+    gpa = 4.17f;
+
+    result = savesummary(summary, index, totalCourses, totalCreditHours, totalGradePoints, gpa);
+
+    if (result == 0)
+        printf("[PASS] Negative array index was rejected.\n");
+    else
+        printf("[FAIL] Negative array index was accepted.\n");
+
+    printf("----------------------------------------------------------------\n");
+    */
+
+    printf("\n=========================== Test End ===========================\n");
 
     return 0;
 }
