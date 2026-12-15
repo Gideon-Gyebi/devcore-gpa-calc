@@ -47,3 +47,7 @@
 18. gcc test/test_savesummary.c src/savesummary.c -Iinclude -o obj/test_savesummary
 
 19. ./obj/test_savesummary.exe  --> [Git bash command to run compile test program]
+
+20. gcc <source-code.c> -o <app-name> `pkg-config --cflags --libs gtk4` --> [MSYS2 command to compile GUI program]
+
+21. gcc ./ui/gui.c -o ./obj/gui `pkg-config --cflags --libs gtk4`
