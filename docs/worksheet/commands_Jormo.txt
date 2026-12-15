@@ -51,3 +51,4 @@
 20. gcc <source-code.c> -o <app-name> `pkg-config --cflags --libs gtk4` --> [MSYS2 command to compile GUI program]
 
 21. gcc ./ui/gui.c -o ./obj/gui `pkg-config --cflags --libs gtk4`
+22. ./obj/gui.exe
