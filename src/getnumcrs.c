@@ -4,7 +4,7 @@
 // Function to read the number of courses from the user
 int getnumcrs(void)
 {
-    int numCourses;
+    int numCourses = 0;
     char clear; // Variable to check for extra characters in input
 
     do
@@ -14,9 +14,21 @@ int getnumcrs(void)
         // Check if the input is a valid integer
         if (scanf("%d", &numCourses) != 1)
         {
+            // Return 0 on EOF so main can stop instead of retrying forever.
+            if (feof(stdin))
+            {
+                return 0;
+            }
+
             fprintf(stderr, "GETNUMCRS_Error: Invalid input for number of courses.\n");
 
-            while (getchar() != '\n'); // Clear invalid input
+            int character;
+            while ((character = getchar()) != '\n' && character != EOF)
+                ; // Clear invalid input
+            if (character == EOF)
+            {
+                return 0;
+            }
         }
 
         // Check if the number of courses is within the valid range
@@ -24,7 +36,13 @@ int getnumcrs(void)
         {
             fprintf(stderr, "GETNUMCRS_Error: Number of courses should range from 1 to %d.\n", MAX_COURSES);
 
-            while (getchar() != '\n'); // Clear remaining input
+            int character;
+            while ((character = getchar()) != '\n' && character != EOF)
+                ; // Clear remaining input
+            if (character == EOF)
+            {
+                return 0;
+            }
         }
 
         // Check for extra characters after the number
@@ -32,7 +50,13 @@ int getnumcrs(void)
         {
             fprintf(stderr, "GETNUMCRS_Warning: Extra characters are not allowed.\n");
 
-            while (getchar() != '\n'); // Clear extra characters
+            int character;
+            while ((character = getchar()) != '\n' && character != EOF)
+                ; // Clear extra characters
+            if (character == EOF)
+            {
+                return 0;
+            }
         }
 
     } while (numCourses < 1 || numCourses > MAX_COURSES);

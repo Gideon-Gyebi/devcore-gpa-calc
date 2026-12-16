@@ -14,7 +14,6 @@
 5. gcc test/test_lgconv.c src/lgconv.c -Iinclude -o obj/test_lgconv --> [command used to compile "test_lgconv" executable]
 
 
-
 6. gcc test/test_getch.c src/getch.c -Iinclude -o obj/test_getch --> [command used to compile "test_getch" executable]
 
 7. ./obj/test_getch.exe < test/test_getch_input.txt --> [Git bash command to run compile test program]
@@ -32,9 +31,24 @@
 
 12. gcc test/test_tgpcalc.c src/tgpcalc.c -Iinclude -o obj/test_tgpcalc --> [command used to compile "test_tgpcalc" executable]
 
-13. 
+13. ./obj/test_tgpcalc.exe < test/test_tgpcalc_input.txt --> [Git bash command to run compile test program]
 
 
 14. gcc test/test_tchcalc.c src/tchcalc.c -Iinclude -o obj/test_tchcalc --> [command used to compile "test_tchcalc" executable]
 
-15. 
+15. ./obj/test_tchcalc.exe < test/test_tchcalc_input.txt --> [Git bash command to run compile test program]
+
+
+16. gcc test/test_saveresults.c src/saveResults.c -Iinclude -o obj/test_saveresults
+
+17. ./obj/test_saveresults.exe  --> [Git bash command to run compile test program]
+
+
+18. gcc test/test_savesummary.c src/savesummary.c -Iinclude -o obj/test_savesummary
+
+19. ./obj/test_savesummary.exe  --> [Git bash command to run compile test program]
+
+20. gcc <source-code.c> -o <app-name> `pkg-config --cflags --libs gtk4` --> [MSYS2 command to compile GUI program]
+
+21. gcc ./ui/gui.c -o ./obj/gui `pkg-config --cflags --libs gtk4`
+22. ./obj/gui.exe

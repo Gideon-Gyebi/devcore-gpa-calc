@@ -6,10 +6,11 @@ int main()
 {
 
     // Create storage for GPA records
-    GpaRecord gpaStorage[MAX_COURSES];
+    CourseResult gpaStorage[MAX_COURSES];
+    SemesterSummary semesterSummary[1];
 
     // Declare variables for course information
-    int score;
+    float score;
     char *letterGrade;
     float gradeValue;
     float creditHours;
@@ -23,11 +24,21 @@ int main()
 
     // Call the getnumcrs function to get the number of courses
     numCourses = getnumcrs();
+    if (numCourses == 0)
+    {
+        printf("\nInput ended before a course count was entered.\n");
+        return 0;
+    }
 
     for (index = 0; index < numCourses; index++)
     {
         // Call the getcrs function to select a course
         selectedCourse = getcrs();
+        snprintf(
+            gpaStorage[index].courseName,
+            sizeof gpaStorage[index].courseName,
+            "%s",
+            selectedCourse);
 
         // Call the getch function to read the credit hours
         creditHours = getch();
@@ -45,29 +56,41 @@ int main()
         gradePoint = gpcalc(gradeValue, creditHours);
 
         // Save course record
-        savechgp(gpaStorage, index, creditHours, gradePoint);
-
-        // Print the results to the console
-        printf("\nSelected Course: %s\n", selectedCourse);
-        printf("Grade Letter: %s\n", letterGrade);
-        printf("Credit Hours: %.1f\n", creditHours);
-        printf("Grade Value: %.1f\n", gradeValue);
-        printf("Grade Point: %.1f\n", gradePoint);
+        saveresults(gpaStorage, index, selectedCourse, creditHours, score, letterGrade, gradeValue, gradePoint);
     }
 
     // Call the tchcalc function to calculate the total credit hours
     totalCreditHours = tchcalc(gpaStorage, numCourses);
-    printf("\nTotal Credit Hours: %.1f\n", totalCreditHours);
 
     // Call the tgpcalc function to calculate the total grade points
     totalGradePoints = tgpcalc(gpaStorage, numCourses);
-    printf("Total Grade Points: %.1f\n", totalGradePoints);
 
     // Call the gpacalc function to calculate the GPA
     gpa = gpacalc(totalGradePoints, totalCreditHours);
-    printf("GPA: %.2f\n", gpa);
+    // Store the completed semester totals for the CLI summary and later reuse.
+    savesummary(semesterSummary, 0, numCourses, totalCreditHours, totalGradePoints, gpa);
 
-    printf("\nPress any key to exit...\n");
+    // Display all saved course results in one table.
+    printf("\n%-45s %8s %8s %12s %12s %12s\n",
+           "Course Name", "Credit Hr", "Score", "Letter Grade", "Grade Value", "Grade Point");
+    printf("%45s %8s %8s %12s %12s %12s\n",
+           "---------------------------------------------", "---------", "-----", "------------", "-----------", "-----------");
+    for (index = 0; index < numCourses; index++)
+    {
+        printf("%-45s %8.1f %8.1f %12s %12.1f %12.1f\n",
+               gpaStorage[index].courseName,
+               gpaStorage[index].creditHour,
+               gpaStorage[index].score,
+               gpaStorage[index].letterGrade,
+               gpaStorage[index].gradeValue,
+               gpaStorage[index].gradePoint);
+    }
+
+    printf("\nTotal Credit Hours: %.1f\n", semesterSummary[0].totalCreditHour);
+    printf("Total Grade Points: %.1f\n", semesterSummary[0].totalGradePoint);
+    printf("GPA: %.2f\n", semesterSummary[0].gpa);
+
+    printf("\nPress \"Enter\" key to exit...\n");
     getchar(); // Wait for user input before closing the program
 
     return 0;
