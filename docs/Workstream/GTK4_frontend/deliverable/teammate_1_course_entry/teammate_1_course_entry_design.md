@@ -11,7 +11,7 @@ This document records the course-entry design choices, the current GTK scaffold 
 | Grade calculations and semester totals | C backend and application/integration layer; course-entry widgets should collect values and pass them onward |
 | Results and GPA summary pages | Other frontend workstream responsibilities |
 
-Course entry owns the form and its local row interactions. It should not duplicate GPA formulas or take ownership of the application-wide page navigation. The Calculate action needs an agreed handoff to the integration layer and a way for the main window to show Results after a successful calculation.
+Course entry owns the form and its local row interactions. It should not duplicate GPA formulas or take ownership of the application-wide page navigation. Frontend work can begin before the real integration API exists: the main window can connect the Calculate action to a small pilot callback, and later replace that callback with an adapter to `calculate_semester()`.
 
 ## 2. Course-entry design decisions
 
@@ -22,7 +22,7 @@ Course entry owns the form and its local row interactions. It should not duplica
 | Remove row | Each row has its own Remove action. Removing a row updates the displayed row numbering. | Agreed specification, section 4.2; wireframe |
 | Course fields | Each row collects course name, credit hours, and score. The proposed visual order is name, credit hours, score. | Agreed specification, section 4.2; wireframe |
 | Maximum | Enforce `MAX_COURSES` (15); prevent Add Row or Generate Rows from creating more than 15 rows and give the user clear feedback at the limit. | Agreed project limit; section 4.2 and section 4.5 |
-| Calculate | Calculation is an explicit action. Preserve all entered values if validation fails. On success, hand the inputs to the integration layer; the main window then navigates to Results. | Agreed specification, sections 4.1, 4.3, and 4.5 |
+| Calculate | Calculation is an explicit action. Preserve all entered values if validation fails. For frontend work, pass the inputs to a pilot callback; when the real API exists, its adapter handles the call and reports success or validation feedback. The main window navigates to Results only after success. | Agreed specification, sections 4.1, 4.3, and 4.5; Role 3 API handoff |
 | Reset | Ask the user to confirm before clearing the course rows and displayed results. Whether the first-launch welcome message returns after Reset is still open. | Agreed specification, section 4.3; open decision |
 | Empty state | When no courses are entered, show the agreed “No Course” message at the bottom of the entry area. | Agreed specification, section 4.6 |
 
@@ -46,34 +46,67 @@ The reviewed `ui/main_window.c` creates a `GtkApplicationWindow`, sets its title
 | Only two notebook pages are added. | Section 4 specifies three pages: Course Entry, Results, and a dedicated GPA Summary. | Add the third page when the summary page component is ready. This belongs to the lead and the teammate responsible for summary. |
 | The notebook tabs are the navigation. | This is functionally allowed by the specification, but it does not match the sidebar appearance in the wireframe. | Keep tabs for the simplest agreed page flow, or have the lead choose a sidebar layout if matching the wireframe is required. Do not build duplicate navigation inside the course-entry page. |
 | Only a default window size is set. | Section 4.6 requires a resizable window with a minimum size. A default size alone does not establish the minimum. | Lead should choose and set a suitable minimum size after the course-entry and results layouts are composed. |
-| No page-change callback or integration handoff is visible. | Calculate must invoke the agreed calculation/integration path and navigate to Results only after success. | Agree on a callback or signal between course entry and the application layer. Keep the notebook/page ownership in the main window; avoid a global notebook variable in `course_entry.c`. |
+| No page-change callback or integration handoff is visible. | Calculate must pass collected values to an application callback. Initially, that callback can be a pilot adapter; it should report success/failure so the main window can navigate only after success. | Lead adds the callback connection in `main_window.c`; Teammate 1 defines the course-entry widget boundary. Keep notebook/page ownership in the main window; avoid a global notebook variable in `course_entry.c`. |
 | No welcome/help or empty/max feedback is visible in this scaffold. | The agreed specification includes first-launch instructions, a Help action, an empty-state message, and feedback at the course limit. | Track these as application-level requirements; the lead should assign their placement and ownership. Reset/welcome behavior remains open. |
 
-These are review findings, not edits to the lead-owned files. Coordinate the page count, minimum size, and Calculate handoff with the lead before depending on those interfaces in `course_entry.c`.
+These are review findings, not edits to the lead-owned files. The missing third page and minimum size should be tracked with the lead, but they do not prevent building the course-entry widget as an independent page. The only early connection to agree is how the main window supplies the Calculate callback and receives its result.
+
+### Lead readiness checklist
+
+| Priority | Lead should provide | Why / can course-entry work proceed without it? |
+|---|---|---|
+| Needed for the component connection | A stable page slot in the main window and agreement that `create_course_entry_page(...)` returns the page widget. | This lets the lead insert the component without moving its internal controls into `main_window.c`. Teammate 1 can build the page before the slot is wired. |
+| Needed for Calculate behavior | A callback boundary that receives the filled `CourseResult` rows and count, plus the agreed summary/error outputs, and reports success or failure. Start with a pilot callback; later adapt it to the Role 3 `calculate_semester()` contract. | The form can be implemented against the callback contract while the API is absent. The callback lets the main window own navigation and lets the entry page keep entered values on failure. |
+| Needed for a useful frontend demo | A Results placeholder and main-window logic that selects it after the pilot callback succeeds. | This can use sample/pilot data. It does not require the production calculation API or the final results screen. |
+| Needed before the frontend layout is considered complete | Three reachable pages, resizable window behavior, and a minimum size chosen after the composed content is visible. | The entry component can be developed in isolation first; the lead can complete the overall shell as other page components arrive. |
+| Visual choice to confirm | Whether to keep notebook tabs or change to the wireframe sidebar. | The agreed spec permits pages or tabs; this choice does not block course-entry widgets. |
+| Needed for a runnable team demo | A verified GTK4 compile/run command that includes `main_ui.c`, `main_window.c`, `course_entry.c`, and the pilot adapter. | The repository does not yet have a verified GTK build command. This is a setup/build task, not a design dependency for the form. |
+
+In short, the lead does not need to finish the production API, results UI, summary page, or final navigation styling before course-entry development starts. The essential early agreement is the component constructor and the callback boundary. The remaining shell work can proceed alongside the form.
 
 ## 5. Suggested component relationship
 
-The main window should compose the pages; the course-entry component should create the form. A small callback or GTK signal can report a Calculate request to the application layer. The final callback signature should match the integration API and be agreed before implementation.
+The main window should compose the pages; the course-entry component should create the form. Pass a callback and user-data pointer into the page constructor (or connect an equivalent signal) so the form can submit its collected course records without knowing about notebook pages or the backend. A pilot callback can be used now. Shape its arguments around the API handoff: a mutable `CourseResult` array, course count, `SemesterSummary` output, and error-course index. The pilot callback may return a simple success/failure result; the later application adapter can translate the real API status and error details into that result and user feedback.
+
+One provisional callback shape is:
+
+```c
+typedef gboolean (*CourseEntryCalculateFunc)(
+    CourseResult courses[MAX_COURSES],
+    int course_count,
+    SemesterSummary *summary,
+    int *error_course_index,
+    gpointer user_data);
+
+GtkWidget *create_course_entry_page(
+    CourseEntryCalculateFunc calculate,
+    gpointer user_data);
+```
+
+This is a frontend callback contract, not a replacement for the future API. The pilot function can fill sample results for a UI demonstration. Later, the main-window/application adapter calls `calculate_semester(...)`, maps `GpaStatus` to `TRUE` or `FALSE`, and returns the summary and error index through the output pointers. The exact names can be adjusted when `course_entry.h` is implemented, while keeping this separation.
 
 Illustrative composition only (not a committed API):
 
 ```c
-/* main_window.c: compose the page supplied by the course-entry component. */
-GtkWidget *entry_page = create_course_entry_page(/* agreed callback/context */);
+/* main_window.c: compose the page and pass a pilot callback during UI work. */
+GtkWidget *entry_page = create_course_entry_page(pilot_calculate, app_state);
 gtk_notebook_append_page(GTK_NOTEBOOK(notebook), entry_page, gtk_label_new("Course Entry"));
 ```
+
+The exact C typedefs and constructor parameters should be written in `course_entry.h` when the component is implemented. Keep the pilot callback in a clearly named temporary function (for example, `pilot_calculate`) and add a comment at its call site stating that it is replaced by the application-layer adapter to `calculate_semester()` when `semester_api.h` and the implementation are available. Avoid duplicating the future `GpaStatus` enum in the course-entry module.
 
 The intended event flow is:
 
 ```text
 Course-entry widgets
     -> validate and collect entered values
-    -> request calculation through the agreed integration callback
+    -> call the pilot callback during frontend development
+    -> later, the application adapter calls calculate_semester(...)
     -> on success, main window selects Results
     -> on failure, show feedback and keep the entered values
 ```
 
-Do not have the form call each backend calculation function separately. The agreed architecture puts orchestration and explicit error results in the application/integration layer.
+Do not have the form call each backend calculation function separately. The agreed architecture puts orchestration and explicit error results in the application/integration layer. The pilot callback exists to exercise the form and page flow; it is not the production calculator and should be easy to replace.
 
 ## 6. Beginner-friendly GTK implementation notes
 
@@ -84,6 +117,12 @@ Do not have the form call each backend calculation function separately. The agre
 - Keep callbacks and state in a small course-entry state structure where useful. Avoid globals so each widget can be connected to the right form state.
 - Use comments to explain why a GTK object or callback is needed and what a non-obvious state value means. Comments should complement clear names rather than narrate every line.
 
+### Pilot callback while the integration API is pending
+
+The pilot callback can validate that the form submits the expected number of rows and field values, then return a simple result to exercise success/failure feedback and navigation. It may log or show the submitted values during development. Keep it separate from the row-building and widget callbacks. Mark the call site and the pilot function with a short comment explaining that the API team will replace the pilot body with an adapter to `calculate_semester()`; do not label pilot output as a real GPA.
+
+The API handoff already specifies the future production call: `calculate_semester(courses, courseCount, &summary, &errorCourseIndex)`, returning a `GpaStatus` and filling the calculated fields in the course records. The UI adapter should translate that status and index into entry-page feedback, preserve the user's values on failure, and let the main window navigate to Results after success. The API handoff remains a design contract; its header and implementation are not present yet.
+
 ## 7. Implementation status and next decisions
 
 | Item | Status |
@@ -92,7 +131,8 @@ Do not have the form call each backend calculation function separately. The agre
 | Section 4 of the archived agreed specification reviewed | Done |
 | Main-window scaffold reviewed | Done; findings above, no changes made to lead-owned files |
 | `ui/course_entry.c` and `ui/course_entry.h` implementation | Not started; both files were empty at review time |
-| Integration callback/API for Calculate | Needs coordination with the lead and integration owner |
+| Calculate callback boundary | Can be implemented now with a pilot callback shaped around the API handoff; keep it replaceable |
+| Production integration API | Pending; future adapter calls `calculate_semester()` and maps `GpaStatus` to UI feedback |
 | Third summary page and minimum window size | Main-window follow-up for the lead and relevant page owner |
 | Reset welcome-message behavior | Open team decision |
 
