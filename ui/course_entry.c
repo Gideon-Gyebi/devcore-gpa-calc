@@ -171,6 +171,7 @@ static void add_row(CourseEntryState *state)
     g_signal_connect(row->nameEntry, "changed", G_CALLBACK(course_input_changed), state);
 
     removeButton = gtk_button_new_with_label("Remove");
+    gtk_widget_add_css_class(removeButton, "course-remove-button");
     gtk_widget_set_size_request(removeButton, 80, -1);
     gtk_widget_set_tooltip_text(removeButton, "Remove this course row.");
     g_signal_connect(removeButton, "clicked", G_CALLBACK(remove_row_clicked), row);
@@ -494,6 +495,7 @@ GtkWidget *create_course_entry_page(
     g_object_set_data_full(G_OBJECT(page), "course-entry-state", state, free_course_entry_state);
 
     /* Page padding keeps the form away from the main window edges. */
+    gtk_widget_add_css_class(page, "course-entry-page");
     gtk_widget_set_margin_top(page, 20);
     gtk_widget_set_margin_bottom(page, 20);
     gtk_widget_set_margin_start(page, 24);
@@ -501,6 +503,7 @@ GtkWidget *create_course_entry_page(
 
     heading = gtk_label_new("Course Entry");
     gtk_widget_add_css_class(heading, "title-1");
+    gtk_widget_add_css_class(heading, "course-entry-title");
     gtk_widget_set_halign(heading, GTK_ALIGN_START);
     gtk_box_append(GTK_BOX(page), heading);
 
@@ -572,6 +575,7 @@ GtkWidget *create_course_entry_page(
 
     state->calculateButton = gtk_button_new_with_label("Calculate GPA");
     gtk_widget_add_css_class(state->calculateButton, "suggested-action");
+    gtk_widget_add_css_class(state->calculateButton, "course-calculate-button");
     g_signal_connect(state->calculateButton, "clicked", G_CALLBACK(calculate_clicked), state);
     gtk_box_append(GTK_BOX(footer), state->calculateButton);
     gtk_box_append(GTK_BOX(page), footer);
