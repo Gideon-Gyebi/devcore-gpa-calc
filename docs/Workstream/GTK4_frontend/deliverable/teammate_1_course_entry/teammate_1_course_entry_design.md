@@ -7,7 +7,7 @@ This document records the course-entry design choices, the current GTK scaffold 
 | Area | Owner / boundary |
 |---|---|
 | Course-entry widgets and their behavior | Teammate 1: `ui/course_entry.c` and `ui/course_entry.h` |
-| Main window, page navigation, and application startup | GTK workstream lead: `ui/main_window.c`, `ui/main_window.h`, and `ui/main_ui.c` |
+| Main window, page navigation, and application startup | GTK4 Frontend workstream lead: `ui/main_window.c`, `ui/main_window.h`, and `ui/main_ui.c` |
 | Grade calculations and semester totals | C backend and application/integration layer; course-entry widgets should collect values and pass them onward |
 | Results and GPA summary pages | Other frontend workstream responsibilities |
 
