@@ -53,3 +53,7 @@
 21. gcc ./ui/gui.c -o ./obj/gui `pkg-config --cflags --libs gtk4`
 
 22. ./obj/gui.exe
+
+23. gcc -std=c11 -Wall -Wextra -Iinclude ui/main_ui.c ui/main_window.c ui/course_entry.c -o obj/course_entry_pilot.exe $(pkg-config --cflags --libs gtk4) --> [Git Bash command to compile the GTK course-entry pilot for visual review]
+
+24. ./obj/course_entry_pilot.exe --> [Git Bash command to run the GTK course-entry pilot]
