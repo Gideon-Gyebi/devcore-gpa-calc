@@ -36,6 +36,12 @@ The wireframe displays `0.0` in the numeric controls as an initial visual value.
 
 The wireframe also shows a left navigation sidebar. Section 4 accepts separate pages or tabs, so the current `GtkNotebook` can satisfy the page-navigation behavior even though its default appearance is tabs. If the team requires the sidebar appearance from the wireframe, that is a main-window navigation redesign for the lead to decide; it is not part of the course-entry widget implementation.
 
+### Course-entry colors and typography
+
+The initial GTK CSS lives in [`ui/course_entry.css`](../../../../../ui/course_entry.css). `course_entry.c` adds named CSS classes to the course-entry page, title, Remove button, and Calculate button; the existing GTK classes such as `title-1` and `suggested-action` remain in place. The stylesheet starts with a 15px base font, a bold 26px title, a red Remove button, and a blue Calculate button. Adjust these values in the CSS while reviewing the page at a comfortable window size.
+
+`main_ui.c` loads the stylesheet once before creating the first window. The current path is relative to the repository root, so launch the executable with the repository root as the working directory, as in the Git Bash compile/run commands in `docs/worksheet/commands_Jormo.txt`. This styling is presentation-only; it does not change input validation or calculation behavior.
+
 ## 4. Review of the baseline main-window scaffold
 
 The reviewed `ui/main_window.c` creates a `GtkApplicationWindow`, sets its title and default size, creates a `GtkNotebook`, adds two placeholder labels (“Calculator page” and “Results page”), and makes the notebook the window child. `ui/main_window.h` declares `create_main_window()`. `ui/main_ui.c` creates and presents that window. At review time, `ui/course_entry.c` and `ui/course_entry.h` are empty.
@@ -137,6 +143,7 @@ The API handoff already specifies the future production call: `calculate_semeste
 | `ui/course_entry.c` and `ui/course_entry.h` implementation | Initial page implemented: generated rows, Add/Remove, input validation, Reset confirmation, and a callback boundary. The success/recalculate button state is implemented. Build/render review remains pending. |
 | Beginner-oriented code comments | Added section comments in the course-entry and main-window files to explain state, callbacks, row handling, pilot submission, and page composition. |
 | Calculate pilot callback | Connected in `main_window.c`; reports that no GPA is calculated and opens the Results placeholder. |
+| Course-entry appearance | `ui/course_entry.css` supplies initial typography and red/blue button colors; `main_ui.c` loads it once before window creation. |
 | Production integration API | Pending; future adapter calls `calculate_semester()` and maps `GpaStatus` to UI feedback |
 | Third summary page and minimum window size | Summary placeholder and an 800×600 size request are present; final summary content and visual sizing still need review. |
 | GTK syntax-only compile | Passed with MSYS2 GCC 16.2 and GTK 4.22.4. It reported deprecation warnings for `GtkMessageDialog`/`gtk_dialog_add_button` and an existing unused `user_data` parameter in `main_ui.c`. |
