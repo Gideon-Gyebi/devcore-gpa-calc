@@ -18,11 +18,11 @@ Course entry owns the form and its local row interactions. It should not duplica
 | Decision | Course-entry behavior | Basis |
 |---|---|---|
 | Initial rows | Let the user choose an initial course count, then create that many rows. The wireframe calls this action **Generate Rows**. | Agreed specification, section 4.2; course-entry wireframe |
-| Add row | **Add Row** adds one course row while below the course maximum. | Agreed specification, section 4.2 |
+| Add row | **Add Course** adds one course row while below the course maximum. The wireframe labels this button **Add Row**. | Agreed specification, section 4.2; course-entry wireframe |
 | Remove row | Each row has its own Remove action. Removing a row updates the displayed row numbering. | Agreed specification, section 4.2; wireframe |
 | Course fields | Each row collects course name, credit hours, and score. The proposed visual order is name, credit hours, score. | Agreed specification, section 4.2; wireframe |
 | Maximum | Enforce `MAX_COURSES` (15); prevent Add Row or Generate Rows from creating more than 15 rows and give the user clear feedback at the limit. | Agreed project limit; section 4.2 and section 4.5 |
-| Calculate | Calculation is an explicit action. Preserve all entered values if validation fails. For frontend work, pass the inputs to a pilot callback; when the real API exists, its adapter handles the call and reports success or validation feedback. The main window navigates to Results only after success. | Agreed specification, sections 4.1, 4.3, and 4.5; Role 3 API handoff |
+| Calculate / Recalculate | Calculation is an explicit action. After success, disable the button and label it **Recalculate**. Any subsequent input or row change enables it again. Preserve all entered values if validation fails. The main window navigates to Results only after success. | Agreed specification, sections 4.1, 4.3, and 4.5 |
 | Reset | Ask the user to confirm before clearing the course rows and displayed results. Whether the first-launch welcome message returns after Reset is still open. | Agreed specification, section 4.3; open decision |
 | Empty state | When no courses are entered, show the agreed “No Course” message at the bottom of the entry area. | Agreed specification, section 4.6 |
 
@@ -30,13 +30,13 @@ Use the current shared limits and input contracts when implementing the controls
 
 ## 3. Wireframe and specification alignment
 
-The course-entry wireframe shows a course-count control with **Generate Rows**, a table-like set of rows, a name field, credit-hour and score controls, a per-row trash button, **Add Row**, **Reset**, and **Calculate GPA**. These elements map to the requirements above.
+The course-entry wireframe shows a course-count control with **Generate Rows**, a table-like set of rows, a name field, credit-hour and score controls, a per-row trash button, **Add Row**, **Reset**, and **Calculate GPA**. The implementation uses the agreed **Add Course** wording while keeping the same one-row action.
 
 The wireframe displays `0.0` in the numeric controls as an initial visual value. That should not be treated as an allowed credit-hour value: the accepted credit-hour choices begin at `1.0`. Configure the control to offer only the allowed values (or validate them before calculation). Scores may have one decimal place.
 
 The wireframe also shows a left navigation sidebar. Section 4 accepts separate pages or tabs, so the current `GtkNotebook` can satisfy the page-navigation behavior even though its default appearance is tabs. If the team requires the sidebar appearance from the wireframe, that is a main-window navigation redesign for the lead to decide; it is not part of the course-entry widget implementation.
 
-## 4. Review of the current main-window scaffold
+## 4. Review of the baseline main-window scaffold
 
 The reviewed `ui/main_window.c` creates a `GtkApplicationWindow`, sets its title and default size, creates a `GtkNotebook`, adds two placeholder labels (“Calculator page” and “Results page”), and makes the notebook the window child. `ui/main_window.h` declares `create_main_window()`. `ui/main_ui.c` creates and presents that window. At review time, `ui/course_entry.c` and `ui/course_entry.h` are empty.
 
@@ -49,7 +49,7 @@ The reviewed `ui/main_window.c` creates a `GtkApplicationWindow`, sets its title
 | No page-change callback or integration handoff is visible. | Calculate must pass collected values to an application callback. Initially, that callback can be a pilot adapter; it should report success/failure so the main window can navigate only after success. | Lead adds the callback connection in `main_window.c`; Teammate 1 defines the course-entry widget boundary. Keep notebook/page ownership in the main window; avoid a global notebook variable in `course_entry.c`. |
 | No welcome/help or empty/max feedback is visible in this scaffold. | The agreed specification includes first-launch instructions, a Help action, an empty-state message, and feedback at the course limit. | Track these as application-level requirements; the lead should assign their placement and ownership. Reset/welcome behavior remains open. |
 
-These are review findings, not edits to the lead-owned files. The missing third page and minimum size should be tracked with the lead, but they do not prevent building the course-entry widget as an independent page. The only early connection to agree is how the main window supplies the Calculate callback and receives its result.
+The table records the scaffold before course-entry implementation. On the feature branch, the notebook now hosts the course-entry widget, a Results pilot page, and a Summary placeholder. The window also has a resizable setting and an 800×600 size request. The production calculation API and finished results/summary displays remain pending. The notebook tab navigation is retained because tabs satisfy the agreed page-navigation requirement.
 
 ### Lead readiness checklist
 
@@ -76,24 +76,28 @@ typedef gboolean (*CourseEntryCalculateFunc)(
     int course_count,
     SemesterSummary *summary,
     int *error_course_index,
+    const char **error_message,
     gpointer user_data);
 
 GtkWidget *create_course_entry_page(
     CourseEntryCalculateFunc calculate,
+    CourseEntryResetFunc reset,
     gpointer user_data);
 ```
 
-This is a frontend callback contract, not a replacement for the future API. The pilot function can fill sample results for a UI demonstration. Later, the main-window/application adapter calls `calculate_semester(...)`, maps `GpaStatus` to `TRUE` or `FALSE`, and returns the summary and error index through the output pointers. The exact names can be adjusted when `course_entry.h` is implemented, while keeping this separation.
+This is a frontend callback contract, not a replacement for the future API. The pilot function can accept sample input for a UI demonstration without calculating a GPA. Later, the main-window/application adapter calls `calculate_semester(...)`, maps `GpaStatus` to `TRUE` or `FALSE`, and returns the summary, error index, and user-facing error text through the output parameters. The exact names can be adjusted while keeping this separation.
+
+**API handoff detail to reconcile:** the current `include/gpa.h` names summary fields `totalCreditHour` and `totalGradePoint`, while the Role 3 proposal uses `totalCreditHours` and `totalGradePoints`. The pilot follows the current header. The API and frontend owners should settle the field names together before the real adapter is added.
 
 Illustrative composition only (not a committed API):
 
 ```c
 /* main_window.c: compose the page and pass a pilot callback during UI work. */
-GtkWidget *entry_page = create_course_entry_page(pilot_calculate, app_state);
+GtkWidget *entry_page = create_course_entry_page(pilot_calculate, reset_pilot_results, app_state);
 gtk_notebook_append_page(GTK_NOTEBOOK(notebook), entry_page, gtk_label_new("Course Entry"));
 ```
 
-The exact C typedefs and constructor parameters should be written in `course_entry.h` when the component is implemented. Keep the pilot callback in a clearly named temporary function (for example, `pilot_calculate`) and add a comment at its call site stating that it is replaced by the application-layer adapter to `calculate_semester()` when `semester_api.h` and the implementation are available. Avoid duplicating the future `GpaStatus` enum in the course-entry module.
+The C typedefs and constructor are now declared in `ui/course_entry.h`. Keep the pilot callback in a clearly named temporary function (`pilot_calculate`) and retain the comment at its definition stating that it is replaced by the application-layer adapter to `calculate_semester()` when `semester_api.h` and the implementation are available. Avoid duplicating the future `GpaStatus` enum in the course-entry module.
 
 The intended event flow is:
 
@@ -129,11 +133,14 @@ The API handoff already specifies the future production call: `calculate_semeste
 |---|---|
 | Course-entry wireframe reviewed | Done |
 | Section 4 of the archived agreed specification reviewed | Done |
-| Main-window scaffold reviewed | Done; findings above, no changes made to lead-owned files |
-| `ui/course_entry.c` and `ui/course_entry.h` implementation | Not started; both files were empty at review time |
-| Calculate callback boundary | Can be implemented now with a pilot callback shaped around the API handoff; keep it replaceable |
+| Main-window scaffold reviewed | Done; on `feature`, adapted the merged scaffold to host the entry widget and pilot navigation. |
+| `ui/course_entry.c` and `ui/course_entry.h` implementation | Initial page implemented: generated rows, Add/Remove, input validation, Reset confirmation, and a callback boundary. The success/recalculate button state is implemented. Build/render review remains pending. |
+| Beginner-oriented code comments | Added section comments in the course-entry and main-window files to explain state, callbacks, row handling, pilot submission, and page composition. |
+| Calculate pilot callback | Connected in `main_window.c`; reports that no GPA is calculated and opens the Results placeholder. |
 | Production integration API | Pending; future adapter calls `calculate_semester()` and maps `GpaStatus` to UI feedback |
-| Third summary page and minimum window size | Main-window follow-up for the lead and relevant page owner |
+| Third summary page and minimum window size | Summary placeholder and an 800×600 size request are present; final summary content and visual sizing still need review. |
+| GTK syntax-only compile | Passed with MSYS2 GCC 16.2 and GTK 4.22.4. It reported deprecation warnings for `GtkMessageDialog`/`gtk_dialog_add_button` and an existing unused `user_data` parameter in `main_ui.c`. |
+| Full build and visual acceptance | Pending; no executable was generated or run, so interactive behavior and layout still need a GUI review. |
 | Reset welcome-message behavior | Open team decision |
 
 Update this document as the team agrees the callback contract and as course-entry behavior is implemented. Keep the archived specification as the authority if a wireframe detail and a recorded requirement differ.
