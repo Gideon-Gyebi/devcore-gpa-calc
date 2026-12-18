@@ -1,0 +1,51 @@
+/* Course-entry text uses readable sizes that can be tuned independently of behavior. */
+.course-entry-page {
+  font-size: 15px;
+}
+
+.course-entry-page entry,
+.course-entry-page spinbutton,
+.course-entry-page button {
+  font-size: 15px;
+}
+
+/* Match the dark heading style in the course-entry wireframe. */
+label.course-entry-title {
+  color: #102a56;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* Red indicates that this action removes a course row. */
+button.course-remove-button {
+  color: #ffffff;
+  background-color: #dc3545;
+  background-image: none;
+  border: 1px solid #b02a37;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+button.course-remove-button:hover {
+  background-color: #b02a37;
+}
+
+/* Blue makes the primary Calculate action stand out. */
+button.course-calculate-button {
+  color: #ffffff;
+  background-color: #0b57d0;
+  background-image: none;
+  border: 1px solid #0845a5;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+button.course-calculate-button:hover {
+  background-color: #0845a5;
+}
+
+button.course-calculate-button:disabled {
+  color: #ffffff;
+  background-color: #7f9fce;
+  border-color: #7f9fce;
+}
